@@ -172,7 +172,11 @@ function quality(qNorm, qTokens, target) {
   }
   const avg = sum / qTokens.length;
   const ok = weakest >= 0.65 && avg >= 0.75;
-  return { score: ok ? 0.4 + avg * 0.4 : 0, sim: avg };
+  // Prefer the record that needs the fewest extra words to absorb the query:
+  // "Chandika Textiles" should beat "Chandika Textiles India".
+  const extra = Math.max(0, tw.length - qTokens.length);
+  const penalty = 1 - Math.min(0.12, 0.04 * extra);
+  return { score: ok ? (0.4 + avg * 0.4) * penalty : 0, sim: avg };
 }
 
 /** Best score for one record across its name, its former name and its number. */
