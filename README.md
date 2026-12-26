@@ -2,7 +2,7 @@
 
 A search page over a 600-company sample register, built for the FileSure take-home project.
 
-**Live page:** (added after deploy)
+**Live page:** https://aryan3verma31.github.io/filesure-company-search/
 **Data:** `data/companies.csv` — the 600-company list supplied with the brief.
 
 ## What it does
