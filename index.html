@@ -1,83 +1,63 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Company search · FileSure</title>
-<meta name="description" content="Search 600 Indian companies by name, former name or company number, and filter by state and status.">
-<link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314396a'/%3E%3Cpath d='M9 21V11h10M9 16h7' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <meta name="description" content="Search Indian company records by name, former name or company number.">
+  <title>Company Search | FileSure</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#search">Skip to search</a>
-
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="./" aria-label="FileSure company search, home">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M9 21V11h10M9 16h7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
-      </span>
-      <span class="brand-text"><strong>FileSure</strong><span>Company search</span></span>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="FileSure home">
+      <span class="brand-mark">F</span><span>filesure<span class="brand-dot">.</span></span>
     </a>
-    <p class="register-note" id="registerNote">600 companies · 10 states</p>
-  </div>
-</header>
+    <span class="topbar-note">INDIAN COMPANY RECORDS</span>
+  </header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <h1>Find any company in the register</h1>
-      <p class="lede">Search by the name you know, a former name, or the company number. Spelling does not have to be exact.</p>
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">COMPANY INTELLIGENCE</p>
+      <h1>Find the right company.<br><span>With confidence.</span></h1>
+      <p class="intro-copy">Search registered Indian companies by company name, former name or Corporate Identification Number (CIN).</p>
+    </section>
 
-      <form class="search" id="searchForm" role="search" autocomplete="off">
-        <label class="visually-hidden" for="q">Search companies</label>
-        <div class="search-field">
-          <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13.5 13.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          <input id="q" name="q" type="search" inputmode="search" spellcheck="false"
-                 placeholder="Chandika Textiles, Harbourly Electricals, U63241UP2023"
-                 aria-describedby="searchHelp" maxlength="80">
-          <button type="button" class="clear-input" id="clearInput" hidden aria-label="Clear search">
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-        <p class="help" id="searchHelp">Name, former name or company number. Filters below narrow the list.</p>
-      </form>
-
-      <div class="filters" role="group" aria-label="Filters">
-        <div class="filter">
+    <section class="search-panel" aria-label="Company search">
+      <label class="search-label" for="searchInput">Search companies</label>
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <input id="searchInput" type="search" placeholder="Try a company name, former name or CIN…" autocomplete="off" spellcheck="false">
+        <button id="clearSearch" class="clear-btn" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="filter-row">
+        <div class="filter-field">
           <label for="stateFilter">State</label>
           <select id="stateFilter"><option value="">All states</option></select>
         </div>
-        <div class="filter">
-          <label for="statusFilter">Status</label>
-          <select id="statusFilter"><option value="">Any status</option></select>
+        <div class="filter-field">
+          <label for="statusFilter">Company status</label>
+          <select id="statusFilter"><option value="">All statuses</option></select>
         </div>
-        <button type="button" class="link-btn" id="resetAll" hidden>Clear everything</button>
+        <button id="resetFilters" class="reset-btn" type="button">Reset filters</button>
       </div>
-    </div>
-  </section>
+      <div class="search-hint"><span class="hint-dot"></span> Typo-tolerant search · Former names included · Partial CIN supported</div>
+    </section>
 
-  <section class="results wrap" aria-labelledby="resultsHeading">
-    <div class="results-head">
-      <h2 id="resultsHeading" class="results-count" aria-live="polite">Loading the register…</h2>
-      <p class="results-hint" id="resultsHint"></p>
-    </div>
+    <section class="results-section" aria-live="polite">
+      <div class="results-heading">
+        <div><p class="eyebrow">DIRECTORY</p><h2>Company results</h2></div>
+        <div id="resultCount" class="result-count">Loading records…</div>
+      </div>
+      <div id="results" class="results-list">
+        <div class="loading-state"><span class="spinner"></span> Loading company records…</div>
+      </div>
+      <div id="emptyState" class="empty-state" hidden></div>
+      <p class="data-note">Company information shown here is based on the supplied dataset. Verify critical details against official records before relying on them.</p>
+    </section>
+  </main>
 
-    <ol class="cards" id="cards"></ol>
-
-    <div class="empty" id="empty" hidden></div>
-
-    <noscript><p class="empty-note">This page needs JavaScript to search the register.</p></noscript>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <p><strong>FileSure</strong> take-home · company search over a 600-company sample register.</p>
-    <p class="muted">Records are sample data supplied with the project brief. Company numbers follow the MCA CIN format; the state code inside the number always matches the state column.</p>
-  </div>
-</footer>
-
-<script src="app.js"></script>
+  <footer class="footer"><span>© <span id="year"></span> FileSure</span><span>Company data, made easier.</span></footer>
 </body>
 </html>
